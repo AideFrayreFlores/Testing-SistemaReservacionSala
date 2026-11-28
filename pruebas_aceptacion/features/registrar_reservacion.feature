@@ -34,7 +34,7 @@ Característica: Registrar una reservación
         Y capturo la fecha "2027-05-21", hora de inicio "13:00" y hora de fin "13:40"
         Y capturo el número de asistentes "5" y el propósito "Reunión de equipo de software"
         Cuando presiono el botón Guardar reservación
-        Entonces puedo ver el mensaje de error en el formulario "El número de asistentes supera la capacidad de la sala."
+        Entonces puedo ver el mensaje de error "El número de asistentes supera la capacidad de la sala."
 
     Escenario: Rechazo por fecha inválida
         Dado que ingreso al sistema de reservaciones
@@ -45,7 +45,7 @@ Característica: Registrar una reservación
         Y capturo la fecha "2020-01-10", hora de inicio "10:00" y hora de fin "11:00"
         Y capturo el número de asistentes "3" y el propósito "Estudio grupal para examen"
         Cuando presiono el botón Guardar reservación
-        Entonces puedo ver el mensaje de error de validación "La fecha no puede ser anterior al día actual."
+        Entonces puedo ver el mensaje de error "La fecha no puede ser anterior al día actual."
 
     Escenario: Rechazo por fecha y horario inválidos
         Dado que ingreso al sistema de reservaciones
@@ -67,7 +67,7 @@ Característica: Registrar una reservación
         Y capturo la fecha "2027-05-22", hora de inicio "10:00" y hora de fin "11:00"
         Y capturo el número de asistentes "3" y el propósito "Reunión de equipo de software"
         Cuando presiono el botón Guardar reservación
-        Entonces puedo ver el mensaje de error de sala inactiva "La sala no se encuentra disponible para reservación."
+        Entonces puedo ver el mensaje de error "La sala no se encuentra disponible para reservación."
 
     Escenario: Evitar doble reservación ante solicitudes concurrentes
         Dado que dos usuarios "alumno1" con contraseña "alumno123" y "alumno2" con contraseña "alumno567" ingresan al sistema de reservaciones
@@ -96,7 +96,7 @@ Característica: Registrar una reservación
         Y capturo la fecha "2026-12-23", hora de inicio "10:00" y hora de fin "11:00"
         Y capturo el número de asistentes "2" y el propósito "Estudio"
         Cuando presiono el botón Guardar reservación
-        Entonces puedo ver el mensaje de error en el formulario "El propósito debe tener entre 10 y 200 caracteres."
+        Entonces puedo ver el mensaje de error "El propósito debe tener entre 10 y 200 caracteres."
 
     Escenario: Rechazo por duración menor a 30 minutos
         Dado que ingreso al sistema de reservaciones
@@ -129,7 +129,7 @@ Característica: Registrar una reservación
         Y capturo la fecha "2027-05-25", hora de inicio "07:30" y hora de fin "08:30"
         Y capturo el número de asistentes "2" y el propósito "Práctica matutina de laboratorio"
         Cuando presiono el botón Guardar reservación
-        Entonces puedo ver el mensaje de error en el formulario "La hora de inicio debe encontrarse entre 08:00 y 19:00."
+        Entonces puedo ver el mensaje de error "La hora de inicio debe encontrarse entre 08:00 y 19:00."
 
     Escenario: Rechazo por hora de fin fuera de horario institucional
         Dado que ingreso al sistema de reservaciones
@@ -140,7 +140,7 @@ Característica: Registrar una reservación
         Y capturo la fecha "2027-05-25", hora de inicio "19:00" y hora de fin "20:30"
         Y capturo el número de asistentes "2" y el propósito "Asesoría vespertina de tesis"
         Cuando presiono el botón Guardar reservación
-        Entonces puedo ver el mensaje de error en el formulario "La hora de fin no puede exceder las 20:00."
+        Entonces puedo ver el mensaje de error "La hora de fin no puede exceder las 20:00."
 
     Escenario: Rechazo por traslape de horario con reservación de otro usuario
         Dado que ingreso al sistema de reservaciones

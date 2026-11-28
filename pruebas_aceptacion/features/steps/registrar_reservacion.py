@@ -81,23 +81,10 @@ def step_impl(context, mensaje):
 
 @then(u'puedo ver el mensaje de error "{mensaje}"')
 def step_impl(context, mensaje):
-    obtenido = context.driver.find_element(By.ID, 'error-servicio').text
-    assert mensaje in obtenido, (
-        f'Mensaje esperado es {mensaje} y el obtenido es {obtenido}'
+    elementos = context.driver.find_elements(
+        By.CSS_SELECTOR, '#error-servicio, .errorlist'
     )
-
-
-@then(u'puedo ver el mensaje de error en el formulario "{mensaje}"')
-def step_impl(context, mensaje):
-    obtenido = context.driver.find_element(By.CLASS_NAME, 'errorlist').text
-    assert mensaje in obtenido, (
-        f'Mensaje esperado es {mensaje} y el obtenido es {obtenido}'
-    )
-
-
-@then(u'puedo ver el mensaje de error de validación "{mensaje}"')
-def step_impl(context, mensaje):
-    obtenido = context.driver.find_element(By.CLASS_NAME, 'errorlist').text
+    obtenido = ' '.join(elemento.text for elemento in elementos)
     assert mensaje in obtenido, (
         f'Mensaje esperado es {mensaje} y el obtenido es {obtenido}'
     )
@@ -112,14 +99,6 @@ def step_impl(context, error_fecha, error_horario):
     assert error_fecha in obtenido and error_horario in obtenido, (
         f'Mensajes esperados {error_fecha} y {error_horario}, '
         f'obtenido: {obtenido}'
-    )
-
-
-@then(u'puedo ver el mensaje de error de sala inactiva "{mensaje}"')
-def step_impl(context, mensaje):
-    obtenido = context.driver.find_element(By.CLASS_NAME, 'errorlist').text
-    assert mensaje in obtenido, (
-        f'Mensaje esperado es {mensaje} y el obtenido es {obtenido}'
     )
 
 
