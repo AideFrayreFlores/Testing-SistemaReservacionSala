@@ -2,6 +2,57 @@
 
 Resultados medidos y evidencia: [RESULTADOS.md](RESULTADOS.md).
 
+## Rendimiento de login
+
+`jmeter/plan_perf_login.jmx` mide el inicio de sesión con 30 usuarios
+virtuales, una subida gradual de 30 segundos y tres inicios por usuario:
+90 POST de login. Cada iteración limpia las cookies, obtiene un nuevo token
+CSRF, inicia sesión y verifica el acceso al listado autenticado. Las tres
+peticiones generan muestras; solo el POST tiene la etiqueta `PERF-LOGIN`.
+Todos los hilos usan el usuario de `jmeter/usuarios_smoke.csv`, con sesiones
+independientes. La contraseña se toma de `JMETER_CLAVE`.
+
+Requiere JMeter 5.6.3 con Java 17 o 21, Django local y MariaDB aislada y
+migrada, con el usuario del CSV. Desde la raíz del proyecto:
+
+```bash
+cd pruebas_rendimiento/jmeter
+export JAVA_HOME=/usr/lib/jvm/java-21-openjdk
+export PATH="$JAVA_HOME/bin:$PATH"
+read -rs JMETER_CLAVE
+export JMETER_CLAVE
+```
+
+Primero comprueba el flujo con un usuario (usa un directorio nuevo por
+ejecución para que JMeter no sobrescriba resultados):
+
+```bash
+salida=$(mktemp -d /tmp/jmeter-login-XXXXXX)
+jmeter -n -t plan_perf_login.jmx -Jusuarios=1 -Jramp=1 -Jiteraciones=1 \
+  -l "$salida/humo.jtl" -j "$salida/humo.log"
+```
+
+La salida debe indicar tres muestras y `Err: 0`: formulario, POST y panel.
+Si falla, revisa el archivo `humo.log`, el usuario, la contraseña y el
+servidor. Para la carga completa:
+
+```bash
+jmeter -n -t plan_perf_login.jmx -l "$salida/carga.jtl" -j "$salida/carga.log"
+unset JMETER_CLAVE
+python3 ../evaluar_jtl.py --jtl "$salida/carga.jtl" \
+  --etiqueta '^PERF-LOGIN' --min-muestras 90 --p95 2000 \
+  --escenario PERF-LOGIN --jtl-filtrado "$salida/login.jtl"
+jmeter -g "$salida/login.jtl" -o "$salida/reporte-login"
+```
+
+El evaluador muestra muestras, errores y tiempos del POST. El límite de
+2000 ms es una referencia elegida para esta ejecución, no un requisito
+indicado por el profesor. Comprueba también que el resumen general de
+JMeter indique 270 muestras y cero errores, para incluir las peticiones
+auxiliares. El reporte HTML queda en `$salida/reporte-login/index.html`.
+Los usuarios, rampa y repeticiones se pueden ajustar con `-Jusuarios`,
+`-Jramp` y `-Jiteraciones`; ajusta también el mínimo de muestras esperado.
+
 Planes de **Apache JMeter 5.6.3** para el Sistema de Reservación de Salas,
 ejecutados **solo contra el Django local** (sin destinos remotos y sin
 pruebas ofensivas). Cubren:
